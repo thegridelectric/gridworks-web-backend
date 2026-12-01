@@ -44,7 +44,8 @@ async def get_summaries(
     in the word's dict form."""
     # The house list is the TerminalAsset rows of the g_nodes projection; a
     # role with a null ta_g_node_id sees every house. The TA alias is the
-    # house alias plus ".ta"; the scada and the LTN send under the house alias.
+    # house alias plus ".ta" and its scada's is the house alias plus ".scada";
+    # the snapshot and the commit are the ones that scada sent.
     # The layout and the operating status are the house's rows in the layouts
     # and house_operating_status projections, read by key; the snapshot is the
     # newest in the last day, since one arrives every few minutes and an older
@@ -82,7 +83,7 @@ async def get_summaries(
                 AND timestamp >= NOW() - INTERVAL '24 hours'
             ) AS recent_snapshots
             WHERE row_number = 1
-        ) AS latest_snapshot on latest_snapshot.from_alias LIKE (left(ta.alias, -3) || '%')
+        ) AS latest_snapshot ON latest_snapshot.from_alias = left(ta.alias, -3) || '.scada'
         LEFT OUTER JOIN (
             SELECT
                 *,
