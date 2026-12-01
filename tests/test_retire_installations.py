@@ -2,15 +2,19 @@
 roles keyed by the TerminalAsset GNodeId, nothing about a person in any
 response."""
 
+from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
+import uuid
 
 from fastapi import HTTPException
+from gw_data.db.models import GNodeSql, MessageSql
 import pytest
+from sqlalchemy import create_engine, delete, insert
 
 from api.v2.dependencies import decode_token
 from api.v2.shared_queries import verify_data_access
 
-from .conftest import BEECH, BEECH_SCADA_COMMIT, BEECH_TA_ID, OAK, OAK_TA_ID, SNAPSHOT_TIME_MS, Seed, login
+from .conftest import BEECH, BEECH_SCADA_COMMIT, BEECH_TA_ID, OAK, OAK_TA_ID, SNAPSHOT_TIME_MS, Seed, login, sample
 
 PERSON_FIELDS = {"Address", "PrimaryContact", "SecondaryContact", "HardwareLayout", "SpaceheatParameters"}
 
@@ -82,6 +86,55 @@ async def test_summaries_ask_github_once_per_commit_across_requests(client, gith
     await client.get("/api/v2/installations/*/summaries", headers=headers)
     await client.get("/api/v2/installations/*/summaries", headers=headers)
     assert github.calls == [BEECH_SCADA_COMMIT]
+
+
+OAK_TWINS = (OAK + "1", OAK + "2")
+TWIN_SNAPSHOT_TIME_MS = {OAK_TWINS[0]: SNAPSHOT_TIME_MS + 60_000, OAK_TWINS[1]: SNAPSHOT_TIME_MS + 120_000}
+
+
+@pytest.fixture
+def oak_twins(pg_url: str) -> Iterator[None]:
+    """Two more houses, oak1 and oak2, whose aliases begin with oak's, and
+    one snapshot from each one's scada. Oak's own scada has sent none."""
+    sent = datetime.now(tz=UTC) - timedelta(minutes=1)
+    ta_ids = [uuid.uuid4() for _ in OAK_TWINS]
+    message_ids = [uuid.uuid4() for _ in OAK_TWINS]
+    engine = create_engine(pg_url)
+    with engine.begin() as conn:
+        conn.execute(insert(GNodeSql), [
+            {"id": ta_id, "alias": alias + ".ta", "base_class": "TerminalAsset",
+             "g_node_class": "TerminalAsset", "status": "Active",
+             "display_name": alias.split(".")[-1].capitalize()}
+            for ta_id, alias in zip(ta_ids, OAK_TWINS, strict=True)
+        ])
+        conn.execute(insert(MessageSql), [
+            {"id": message_id, "timestamp": sent, "from_alias": alias + ".scada", "persisted_at": sent,
+             "message_type_name": "snapshot.spaceheat",
+             "payload": {**sample("snapshot.spaceheat.003.json"), "SnapshotTimeUnixMs": TWIN_SNAPSHOT_TIME_MS[alias]}}
+            for message_id, alias in zip(message_ids, OAK_TWINS, strict=True)
+        ])
+    try:
+        yield
+    finally:
+        with engine.begin() as conn:
+            conn.execute(delete(MessageSql).where(MessageSql.id.in_(message_ids)))
+            conn.execute(delete(GNodeSql).where(GNodeSql.id.in_(ta_ids)))
+        engine.dispose()
+
+
+async def test_a_snapshot_is_its_own_houses_and_no_other(client, oak_twins):
+    """A house's snapshot is the one its own scada sent. Houses whose aliases
+    begin with another's give that other house neither a snapshot nor a
+    second row."""
+    r = await client.get("/api/v2/installations/*/summaries", headers=await login(client, "sysadmin"))
+    assert r.status_code == 200, r.text
+    assert sorted(h["GNodeAlias"] for h in r.json()) == sorted([*Seed.houses, *OAK_TWINS])
+    houses = {h["GNodeAlias"]: h for h in r.json()}
+    assert "LatestSnapshotTime" not in houses[OAK]
+    for alias in OAK_TWINS:
+        assert houses[alias]["LatestSnapshotTime"] == datetime.fromtimestamp(
+            TWIN_SNAPSHOT_TIME_MS[alias] / 1000, tz=UTC
+        ).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 async def test_owner_sees_only_their_house(client):
