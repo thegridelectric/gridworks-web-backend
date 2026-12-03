@@ -10,7 +10,7 @@ from api.sema.property_format import UTCMilliseconds
 from api.sema.property_format import UUID4Str
 from api.sema.property_format import UtcIso8601Seconds
 from api.sema.types.house_operating_status import HouseOperatingStatus
-from api.sema.types.house_summary import HouseSummary
+from api.sema.types.old_versions.house_summary_003 import HouseSummary003
 from api.sema.types.old_versions.layout_lite_011 import LayoutLite011
 from api.sema.types.old_versions.layout_lite_012 import LayoutLite012
 from api.sema.types.old_versions.layout_lite_013 import LayoutLite013
@@ -63,10 +63,10 @@ class HouseSummary002(SemaType):
             )
         return self
 
-    def upgrade(self) -> HouseSummary:
+    def upgrade(self) -> HouseSummary003:
         """
         Layout accepts layout.lite 014.
         """
         data = self.model_dump()
         data["version"] = "003"
-        return HouseSummary.model_validate(data)
+        return HouseSummary003.model_validate(data)

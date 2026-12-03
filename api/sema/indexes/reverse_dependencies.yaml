@@ -35,6 +35,7 @@ types:
       used_by:
       - layout.lite:013
       - layout.lite:014
+      - layout.lite:015
   derived.channel.gt:
     '000':
       used_by:
@@ -51,6 +52,7 @@ types:
       used_by:
       - layout.lite:013
       - layout.lite:014
+      - layout.lite:015
   flo.optimal.path:
     '000':
       used_by:
@@ -124,6 +126,10 @@ types:
       used_by:
       - flo.params:004
       - flo.params:005
+  gregorian.holiday:
+    '000':
+      used_by:
+      - residential.tou.tariff:000
   gw.house.operating.status:
     '000':
       used_by:
@@ -131,11 +137,13 @@ types:
       - gw.house.summary:001
       - gw.house.summary:002
       - gw.house.summary:003
+      - gw.house.summary:004
   gw.state.machine:
     '000':
       used_by:
       - layout.lite:013
       - layout.lite:014
+      - layout.lite:015
   gw.tou.tariff:
     '000':
       used_by:
@@ -144,6 +152,7 @@ types:
     '000':
       used_by:
       - gw.tou.tariff:000
+      - tou.period.schedule:000
   gw.weather.channel.gt:
     '002':
       used_by:
@@ -240,21 +249,28 @@ types:
       - gw.house.summary:001
       - gw.house.summary:002
       - gw.house.summary:003
+      - gw.house.summary:004
     '012':
       used_by:
       - gw.house.summary:000
       - gw.house.summary:001
       - gw.house.summary:002
       - gw.house.summary:003
+      - gw.house.summary:004
     '013':
       used_by:
       - gw.house.summary:000
       - gw.house.summary:001
       - gw.house.summary:002
       - gw.house.summary:003
+      - gw.house.summary:004
     '014':
       used_by:
       - gw.house.summary:003
+      - gw.house.summary:004
+    '015':
+      used_by:
+      - gw.house.summary:004
   machine.states:
     '000':
       used_by:
@@ -319,6 +335,10 @@ types:
       used_by:
       - i2c.multichannel.dt.relay.component.gt:002
       - i2c.multichannel.dt.relay.component.gt:003
+  residential.tou.tariff:
+    '000':
+      used_by:
+      - layout.lite:015
   sim.pico.tank.module.component.gt:
     '000':
       used_by:
@@ -362,6 +382,7 @@ types:
       used_by:
       - layout.lite:013
       - layout.lite:014
+      - layout.lite:015
   spaceheat.telemetry.quantity.projection:
     '000':
       used_by:
@@ -378,6 +399,18 @@ types:
       - layout.lite:004
       - layout.lite:005
       - layout.lite:006
+  tou.delivery.price:
+    '000':
+      used_by:
+      - residential.tou.tariff:000
+  tou.period.schedule:
+    '000':
+      used_by:
+      - residential.tou.tariff:000
+  tou.season:
+    '000':
+      used_by:
+      - residential.tou.tariff:000
 enums:
   change.relay.state:
     '000':
@@ -387,7 +420,13 @@ enums:
   day.of.week:
     '000':
       used_by:
+      - gregorian.holiday:000
       - gw.tou.window:000
+      - residential.tou.tariff:000
+  electric.utility:
+    '000':
+      used_by:
+      - residential.tou.tariff:000
   gpm.from.hz.method:
     '000':
       used_by:
@@ -397,6 +436,7 @@ enums:
       used_by:
       - gw.house.summary:002
       - gw.house.summary:003
+      - gw.house.summary:004
   gw.dashboard.role:
     '000':
       used_by:
@@ -404,6 +444,7 @@ enums:
       - gw.house.summary:001
       - gw.house.summary:002
       - gw.house.summary:003
+      - gw.house.summary:004
   gw.dispatch.refusal.reason:
     '000':
       used_by:
@@ -503,6 +544,10 @@ enums:
       - gw.weather.channel.gt:002
       - gw1.unit.quantity.projection:001
       - synced.readings.bundle:003
+  holiday.observance:
+    '000':
+      used_by:
+      - residential.tou.tariff:000
   hz.calc.method:
     '001':
       used_by:
@@ -578,6 +623,12 @@ enums:
       - pico.tank.module.component.gt:010
       - pico.tank.module.component.gt:011
       - sim.pico.tank.module.component.gt:000
+  tou.period:
+    '000':
+      used_by:
+      - residential.tou.tariff:000
+      - tou.delivery.price:000
+      - tou.period.schedule:000
 formats:
   git.commit:
     used_by:
@@ -588,6 +639,7 @@ formats:
     - gw.house.summary:001
     - gw.house.summary:002
     - gw.house.summary:003
+    - gw.house.summary:004
   handle.name:
     used_by:
     - machine.states:000
@@ -600,9 +652,16 @@ formats:
   hh.mm:
     used_by:
     - gw.tou.window:000
+  https.url:
+    used_by:
+    - residential.tou.tariff:000
   iana.timezone.str:
     used_by:
     - gw.tou.tariff:000
+    - residential.tou.tariff:000
+  iso.date:
+    used_by:
+    - residential.tou.tariff:000
   left.right.dot:
     used_by:
     - channel.readings.list.item:000
@@ -629,6 +688,7 @@ formats:
     - gw.house.summary:001
     - gw.house.summary:002
     - gw.house.summary:003
+    - gw.house.summary:004
     - gw.price.forecast:000
     - gw.state.machine:000
     - gw.stopgap.price.forecast:000
@@ -655,9 +715,11 @@ formats:
     - layout.lite:012
     - layout.lite:013
     - layout.lite:014
+    - layout.lite:015
     - machine.states:000
     - relay.actor.config:001
     - relay.actor.config:002
+    - residential.tou.tariff:000
     - single.machine.state:000
     - snapshot.spaceheat:001
     - snapshot.spaceheat:002
@@ -671,6 +733,16 @@ formats:
     used_by:
     - latest.price:000
     - latest.price:001
+  month.day:
+    used_by:
+    - gregorian.holiday:000
+    - tou.season:000
+  month.number:
+    used_by:
+    - gregorian.holiday:000
+  month.weekday.ordinal:
+    used_by:
+    - gregorian.holiday:000
   non.empty.string:
     used_by:
     - flo.recommendation:000
@@ -696,6 +768,9 @@ formats:
   pascal.case:
     used_by:
     - operating.state.sequence:000
+  positive.float:
+    used_by:
+    - tou.delivery.price:000
   positive.int:
     used_by:
     - channel.config:000
@@ -762,6 +837,7 @@ formats:
     - gw.house.summary:001
     - gw.house.summary:002
     - gw.house.summary:003
+    - gw.house.summary:004
     - gw.state.machine:000
     - i2c.multichannel.dt.relay.component.gt:003
     - operating.state.sequence:000
@@ -784,6 +860,7 @@ formats:
     - gw.house.summary:001
     - gw.house.summary:002
     - gw.house.summary:003
+    - gw.house.summary:004
     - gw.weather.channel.gt:002
     - gw.weather.forecast.bundle.gt:002
     - gw.weather.forecast.channel.gt:000
@@ -809,6 +886,7 @@ formats:
     - gw.house.summary:001
     - gw.house.summary:002
     - gw.house.summary:003
+    - gw.house.summary:004
     - gw.price.forecast:000
     - gw.weather.forecast:001
     - gw.weather.forecast:002
@@ -827,6 +905,7 @@ formats:
     - layout.lite:012
     - layout.lite:013
     - layout.lite:014
+    - layout.lite:015
     - machine.states:000
     - single.machine.state:000
     - single.reading:000
@@ -867,6 +946,7 @@ formats:
     - gw.house.summary:001
     - gw.house.summary:002
     - gw.house.summary:003
+    - gw.house.summary:004
     - gw.price.forecast:000
     - gw.stopgap.price.forecast:000
     - gw.weather.channel.gt:002
@@ -892,6 +972,7 @@ formats:
     - layout.lite:012
     - layout.lite:013
     - layout.lite:014
+    - layout.lite:015
     - pico.flow.module.component.gt:000
     - pico.tank.module.component.gt:000
     - pico.tank.module.component.gt:010

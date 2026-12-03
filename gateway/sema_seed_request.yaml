@@ -19,6 +19,6 @@ initial_targets:
     report.event:
       versions: ["002", "003", "004"]
     layout.lite:
-      versions: ["013", "014"]
+      versions: ["014", "015"]
     snapshot.spaceheat:
       versions: ["003"]

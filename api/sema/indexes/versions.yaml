@@ -162,6 +162,13 @@ types:
       "000":
         summary: "Initial Sema version"
 
+  gregorian.holiday:
+    latest_version: "000"
+    versioning_strategy: "literal"
+    versions:
+      "000":
+        summary: "Initial version: Name, and one of MonthDay (month.day) or Month (month.number) + Weekday (day.of.week) + Ordinal (month.weekday.ordinal). Axiom 1: exactly one rule form, the triple all or nothing."
+
   gridworks.event.problem:
     latest_version: "001"
     versioning_strategy: "literal"
@@ -177,9 +184,11 @@ types:
         summary: "Initial version. ScadaAlias + ValidationState (from the deed) + Standby x StandbyPosture + SeasonalStorageMode + ServiceMode + AcceptsDispatch x DispatchRefusalReason (the derived answer, present iff refusing, axiom 1; Standby refuses as OperatorHold, axiom 2) + TopState + ScadaBlind + LtnDispatching + CreatedMs. The slow facts of the LTN-scada agreement; nothing that cycles inside a healthy hour."
 
   gw.house.summary:
-    latest_version: "003"
+    latest_version: "004"
     versioning_strategy: "literal"
     versions:
+      "004":
+        summary: "Layout accepts layout.lite 015."
       "003":
         summary: "Layout accepts layout.lite 014."
       "002":
@@ -349,9 +358,11 @@ types:
         summary: "Initial Sema version"
 
   layout.lite:
-    latest_version: "014"
+    latest_version: "015"
     versioning_strategy: "literal"
     versions:
+      "015":
+        summary: "- Tariff: now residential.tou.tariff 000 in place of gw.tou.tariff 000, the full delivery tariff with its windows, seasons, prices and holidays, so a reader prices any hour from the projection alone."
       "014":
         summary: "- Tariff: add (gw.tou.tariff 000), the time-of-use tariff the home is billed on, as the running scada's operational params state it; a reader lays its on-peak windows over any time range without a hand-kept copy."
       "013":
@@ -466,6 +477,13 @@ types:
       "001":
         summary: "Earliest wire shape, back-filled from S3 evidence. As v002 but without StateType, DeEnergizedState or EnergizedState (added 2024-12-31 with the state-consistency axioms); v001 carries only axiom 1."
 
+  residential.tou.tariff:
+    latest_version: "000"
+    versioning_strategy: "literal"
+    versions:
+      "000":
+        summary: "Initial version: Alias, DisplayName, Utility (electric.utility), EffectiveDate (iso.date), SourceUrl (https.url), TimezoneStr, Seasons (tou.season list), Periods (tou.period.schedule list), DeliveryPrices (tou.delivery.price list), Holidays (gregorian.holiday list), HolidayObservance (holiday.observance), HolidayReadAs (day.of.week). Axioms 1-7: per-day window non-overlap; OffPeak has no windows; one entry per rung; seasons tile the leap year; prices complete; no duplicate holidays; Alias names the Utility."
+
   sim.pico.tank.module.component.gt:
     latest_version: "000"
     versioning_strategy: "literal"
@@ -545,6 +563,27 @@ types:
       "000":
         summary: "Initial Sema version"
 
+  tou.delivery.price:
+    latest_version: "000"
+    versioning_strategy: "literal"
+    versions:
+      "000":
+        summary: "Initial version: Season (a tou.season Name), Period (tou.period), UsdPerMwh (positive.float)."
+
+  tou.period.schedule:
+    latest_version: "000"
+    versioning_strategy: "literal"
+    versions:
+      "000":
+        summary: "Initial version: Period (tou.period), UtilityLabel, Windows (gw.tou.window list)."
+
+  tou.season:
+    latest_version: "000"
+    versioning_strategy: "literal"
+    versions:
+      "000":
+        summary: "Initial version: Name, Start and End (month.day, inclusive)."
+
 enums:
   aquastat.control.state:
     enum_type: "literal"
@@ -561,6 +600,12 @@ enums:
   day.of.week:
     enum_type: "literal"
     note: "This enum is literal; version 000 is immutable and exclusive."
+    versions:
+      "000": {}
+
+  electric.utility:
+    enum_type: "versioned"
+    note: "This enum is versioned; new versions are additive only."
     versions:
       "000": {}
 
@@ -750,6 +795,12 @@ enums:
     versions:
       "000": {}
 
+  holiday.observance:
+    enum_type: "versioned"
+    note: "This enum is versioned; new versions are additive only."
+    versions:
+      "000": {}
+
   hp.boss.state:
     enum_type: "versioned"
     note: "This enum is versioned; new versions are additive only."
@@ -874,6 +925,12 @@ enums:
       "000": {}
 
   temp.calc.method:
+    enum_type: "versioned"
+    note: "This enum is versioned; new versions are additive only."
+    versions:
+      "000": {}
+
+  tou.period:
     enum_type: "versioned"
     note: "This enum is versioned; new versions are additive only."
     versions:

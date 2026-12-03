@@ -1,18 +1,19 @@
 from typing import Literal
 from pydantic import model_validator
-from gateway.sema.base import SemaType
-from gateway.sema.property_format import LeftRightDot
-from gateway.sema.property_format import UTCMilliseconds
-from gateway.sema.property_format import UUID4Str
-from gateway.sema.types.data_channel_gt import DataChannelGt
-from gateway.sema.types.derived_channel_gt import DerivedChannelGt
-from gateway.sema.types.gw_state_machine import GwStateMachine
-from gateway.sema.types.layout_lite import LayoutLite
-from gateway.sema.types.spaceheat_node_gt import SpaceheatNodeGt
+from api.sema.base import SemaType
+from api.sema.property_format import LeftRightDot
+from api.sema.property_format import UTCMilliseconds
+from api.sema.property_format import UUID4Str
+from api.sema.types.data_channel_gt import DataChannelGt
+from api.sema.types.derived_channel_gt import DerivedChannelGt
+from api.sema.types.layout_lite import LayoutLite
+from api.sema.types.spaceheat_node_gt import SpaceheatNodeGt
+from api.sema.types.state_machine import StateMachine
+from api.sema.types.tou_tariff import TouTariff
 
 
-class LayoutLite013(SemaType):
-    """Sema: https://schemas.electricity.works/types/layout.lite/013"""
+class LayoutLite014(SemaType):
+    """Sema: https://schemas.electricity.works/types/layout.lite/014"""
 
     from_g_node_alias: LeftRightDot
     created_ms: UTCMilliseconds
@@ -23,12 +24,13 @@ class LayoutLite013(SemaType):
     sh_nodes: list[SpaceheatNodeGt]
     data_channels: list[DataChannelGt]
     derived_channels: list[DerivedChannelGt]
-    state_machines: list[GwStateMachine]
+    state_machines: list[StateMachine]
+    tariff: TouTariff
     type_name: Literal["layout.lite"] = "layout.lite"
-    version: Literal["013"] = "013"
+    version: Literal["014"] = "014"
 
     @model_validator(mode="after")
-    def check_axiom_1(self) -> "LayoutLite013":
+    def check_axiom_1(self) -> "LayoutLite014":
         """
         Axiom 1: DcNodeConsistency
         Every DataChannels.AboutNodeName and DataChannels.CapturedByNodeName SHALL reference an
@@ -56,7 +58,7 @@ class LayoutLite013(SemaType):
         return self
 
     @model_validator(mode="after")
-    def check_axiom_2(self) -> "LayoutLite013":
+    def check_axiom_2(self) -> "LayoutLite014":
         """
         Axiom 2: NodeHandleHierarchyConsistency
         Every ShNode with a dotted handle SHALL have its immediate boss present as another
@@ -73,7 +75,7 @@ class LayoutLite013(SemaType):
         return self
 
     @model_validator(mode="after")
-    def check_axiom_3(self) -> "LayoutLite013":
+    def check_axiom_3(self) -> "LayoutLite014":
         """
         Axiom 3: CriticalZoneSubset
         CriticalZoneList SHALL be a subset of ZoneList.
@@ -85,7 +87,7 @@ class LayoutLite013(SemaType):
         return self
 
     @model_validator(mode="after")
-    def check_axiom_4(self) -> "LayoutLite013":
+    def check_axiom_4(self) -> "LayoutLite014":
         """
         Axiom 4: DerivedNodeConsistency
         Every DerivedChannels.CreatedByNodeName SHALL reference an existing ShNodes.Name whose
@@ -101,7 +103,7 @@ class LayoutLite013(SemaType):
         return self
 
     @model_validator(mode="after")
-    def check_axiom_5(self) -> "LayoutLite013":
+    def check_axiom_5(self) -> "LayoutLite014":
         """
         Axiom 5: StateMachineNodeConsistency
         Every StateMachines.NodeName SHALL reference an existing ShNodes.Name, and no two
@@ -123,11 +125,13 @@ class LayoutLite013(SemaType):
 
     def upgrade(self) -> "LayoutLite":
         """
-        - Tariff: add (gw.tou.tariff 000), the time-of-use tariff the home is billed on, as the running scada's operational params state it; a reader lays its on-peak windows over any time range without a hand-kept copy.
+        - Tariff: now residential.tou.tariff 000 in place of gw.tou.tariff 000, the full delivery tariff with its windows, seasons, prices and holidays, so a reader prices any hour from the projection alone.
         """
         raise SemaType.upgrade_requires_context(
-            "LayoutLite013 cannot be upgraded to "
+            "LayoutLite014 cannot be upgraded to "
             "LayoutLite without the running scada's context: "
-            "Tariff comes from the scada's operational params, which a standalone "
+            "a gw.tou.tariff has only on-peak windows, and the seasons, prices, "
+            "holidays, effective date and source of a residential.tou.tariff "
+            "come from the scada's operational params, which a standalone "
             "projection does not carry."
         )

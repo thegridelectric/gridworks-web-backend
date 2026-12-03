@@ -1,14 +1,14 @@
 metadata:
   generated_from: indexes/public_registry.yaml
-  generated_at: '2026-11-25T14:59:31Z'
+  generated_at: '2026-12-03T21:02:00Z'
   note: Transitive closure of initial_targets
 initial_targets:
 - gw
 - report.event:002
 - report.event:003
 - report.event:004
-- layout.lite:013
 - layout.lite:014
+- layout.lite:015
 - snapshot.spaceheat:003
 worklist:
   formats:
@@ -16,10 +16,22 @@ worklist:
       path: definitions/formats/handle.name.yaml
     hh.mm:
       path: definitions/formats/hh.mm.yaml
+    https.url:
+      path: definitions/formats/https.url.yaml
     iana.timezone.str:
       path: definitions/formats/iana.timezone.str.yaml
+    iso.date:
+      path: definitions/formats/iso.date.yaml
     left.right.dot:
       path: definitions/formats/left.right.dot.yaml
+    month.day:
+      path: definitions/formats/month.day.yaml
+    month.number:
+      path: definitions/formats/month.number.yaml
+    month.weekday.ordinal:
+      path: definitions/formats/month.weekday.ordinal.yaml
+    positive.float:
+      path: definitions/formats/positive.float.yaml
     positive.int:
       path: definitions/formats/positive.int.yaml
     sema.version:
@@ -36,6 +48,9 @@ worklist:
     day.of.week:
       '000':
         path: definitions/enums/day.of.week/000.yaml
+    electric.utility:
+      '000':
+        path: definitions/enums/electric.utility/000.yaml
     fsm.report.type:
       '000':
         path: definitions/enums/fsm.report.type/000.yaml
@@ -51,6 +66,9 @@ worklist:
     gw1.unit:
       '003':
         path: definitions/enums/gw1.unit/003.yaml
+    holiday.observance:
+      '000':
+        path: definitions/enums/holiday.observance/000.yaml
     relay.closed.or.open:
       '000':
         path: definitions/enums/relay.closed.or.open/000.yaml
@@ -60,6 +78,9 @@ worklist:
     spaceheat.telemetry.name:
       '007':
         path: definitions/enums/spaceheat.telemetry.name/007.yaml
+    tou.period:
+      '000':
+        path: definitions/enums/tou.period/000.yaml
   types:
     channel.readings:
       '002':
@@ -80,6 +101,9 @@ worklist:
         path: definitions/types/fsm.full.report/000.yaml
       '001':
         path: definitions/types/fsm.full.report/001.yaml
+    gregorian.holiday:
+      '000':
+        path: definitions/types/gregorian.holiday/000.yaml
     gridworks.header:
       '001':
         path: definitions/types/gridworks.header/001.yaml
@@ -96,10 +120,10 @@ worklist:
       '001':
         path: definitions/types/gw1.unit.quantity.projection/001.yaml
     layout.lite:
-      '013':
-        path: definitions/types/layout.lite/013.yaml
       '014':
         path: definitions/types/layout.lite/014.yaml
+      '015':
+        path: definitions/types/layout.lite/015.yaml
     machine.states:
       '000':
         path: definitions/types/machine.states/000.yaml
@@ -115,6 +139,9 @@ worklist:
         path: definitions/types/report.event/003.yaml
       '004':
         path: definitions/types/report.event/004.yaml
+    residential.tou.tariff:
+      '000':
+        path: definitions/types/residential.tou.tariff/000.yaml
     single.machine.state:
       '000':
         path: definitions/types/single.machine.state/000.yaml
@@ -130,6 +157,15 @@ worklist:
     spaceheat.telemetry.quantity.projection:
       '001':
         path: definitions/types/spaceheat.telemetry.quantity.projection/001.yaml
+    tou.delivery.price:
+      '000':
+        path: definitions/types/tou.delivery.price/000.yaml
+    tou.period.schedule:
+      '000':
+        path: definitions/types/tou.period.schedule/000.yaml
+    tou.season:
+      '000':
+        path: definitions/types/tou.season/000.yaml
     gw:
       versioning_strategy: none
       path: definitions/types/gw.yaml
