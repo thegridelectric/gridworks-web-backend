@@ -94,6 +94,38 @@ environment (seconds for a small shape, minutes for a fleet house), and
 every re-run after that takes well under a second. Penalty tuning does
 not change the shape.
 
+## The image
+
+Each push to `main` that changes `api/`, `gateway/`, the lock or the
+Dockerfile builds one image for linux/amd64 and linux/arm64 and pushes it
+to `ghcr.io/thegridelectric/web-backend`, tagged `<YYYYMMDD>__<short sha>`
+(the commit's UTC date and its first seven hex) and `latest`. Pin the
+dated tag; the form is
+
+```
+docker pull ghcr.io/thegridelectric/web-backend:20261127__a25dfe6
+```
+
+The full commit sha is inside the image as the label
+`org.opencontainers.image.revision`.
+
+The image runs `python`, and its command picks the process: `-m api` by
+default, or `-m gateway`. It has no `.env`: every setting is a `BACKEND_`
+environment variable (`template.env` lists them). The FLO re-run solver
+is not installed, so `BACKEND_FLO_RERUN` stays `off`.
+
+```
+docker run --env-file backend.env -p 8000:8000 ghcr.io/thegridelectric/web-backend:<tag>
+docker run --env-file backend.env -p 8100:8100 ghcr.io/thegridelectric/web-backend:<tag> -m gateway
+```
+
+To build it locally, with the same tag grammar and a `__dirty` suffix so
+it cannot be mistaken for a published image:
+
+```
+docker build -t web-backend:$(TZ=UTC git show -s --format=%cd --date=format-local:%Y%m%d)__$(git rev-parse --short=7 HEAD)__dirty .
+```
+
 ## Tests
 
 ```bash
