@@ -6,7 +6,7 @@ from api.sema.property_format import UTCMilliseconds
 from api.sema.property_format import UUID4Str
 from api.sema.types.data_channel_gt import DataChannelGt
 from api.sema.types.derived_channel_gt import DerivedChannelGt
-from api.sema.types.layout_lite import LayoutLite
+from api.sema.types.old_versions.layout_lite_014 import LayoutLite014
 from api.sema.types.spaceheat_node_gt import SpaceheatNodeGt
 from api.sema.types.state_machine import StateMachine
 
@@ -121,13 +121,13 @@ class LayoutLite013(SemaType):
             seen.add(machine.node_name)
         return self
 
-    def upgrade(self) -> "LayoutLite":
+    def upgrade(self) -> "LayoutLite014":
         """
         - Tariff: add (gw.tou.tariff 000), the time-of-use tariff the home is billed on, as the running scada's operational params state it; a reader lays its on-peak windows over any time range without a hand-kept copy.
         """
         raise SemaType.upgrade_requires_context(
             "LayoutLite013 cannot be upgraded to "
-            "LayoutLite without the running scada's context: "
+            "LayoutLite014 without the running scada's context: "
             "Tariff comes from the scada's operational params, which a standalone "
             "projection does not carry."
         )

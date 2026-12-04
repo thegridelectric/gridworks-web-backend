@@ -1,6 +1,6 @@
 metadata:
   generated_from: indexes/public_registry.yaml
-  generated_at: '2026-11-24T23:09:04Z'
+  generated_at: '2026-12-03T21:01:56Z'
   note: Transitive closure of initial_targets
 initial_targets:
 - synced.readings.bundle:003
@@ -21,12 +21,14 @@ initial_targets:
 - layout.lite:012
 - layout.lite:013
 - layout.lite:014
+- layout.lite:015
 - glitch:000
 - gridworks.event.problem:001
 - gw.house.summary:000
 - gw.house.summary:001
 - gw.house.summary:002
 - gw.house.summary:003
+- gw.house.summary:004
 - gw.stopgap.price.forecast:000
 - gw.weather.forecast:001
 - gw.weather.forecast:002
@@ -79,20 +81,32 @@ worklist:
       path: definitions/formats/handle.name.yaml
     hh.mm:
       path: definitions/formats/hh.mm.yaml
+    https.url:
+      path: definitions/formats/https.url.yaml
     iana.timezone.str:
       path: definitions/formats/iana.timezone.str.yaml
+    iso.date:
+      path: definitions/formats/iso.date.yaml
     left.right.dot:
       path: definitions/formats/left.right.dot.yaml
     lowercase.token:
       path: definitions/formats/lowercase.token.yaml
     market.slot.name:
       path: definitions/formats/market.slot.name.yaml
+    month.day:
+      path: definitions/formats/month.day.yaml
+    month.number:
+      path: definitions/formats/month.number.yaml
+    month.weekday.ordinal:
+      path: definitions/formats/month.weekday.ordinal.yaml
     non.empty.string:
       path: definitions/formats/non.empty.string.yaml
     non.negative.int:
       path: definitions/formats/non.negative.int.yaml
     pascal.case:
       path: definitions/formats/pascal.case.yaml
+    positive.float:
+      path: definitions/formats/positive.float.yaml
     positive.int:
       path: definitions/formats/positive.int.yaml
     positive.int.as.str:
@@ -121,6 +135,9 @@ worklist:
     day.of.week:
       '000':
         path: definitions/enums/day.of.week/000.yaml
+    electric.utility:
+      '000':
+        path: definitions/enums/electric.utility/000.yaml
     five.v.boss.state:
       '000':
         path: definitions/enums/five.v.boss.state/000.yaml
@@ -213,6 +230,9 @@ worklist:
     heat.pump.control:
       '000':
         path: definitions/enums/heat.pump.control/000.yaml
+    holiday.observance:
+      '000':
+        path: definitions/enums/holiday.observance/000.yaml
     hp.boss.state:
       '000':
         path: definitions/enums/hp.boss.state/000.yaml
@@ -275,6 +295,9 @@ worklist:
     temp.calc.method:
       '000':
         path: definitions/enums/temp.calc.method/000.yaml
+    tou.period:
+      '000':
+        path: definitions/enums/tou.period/000.yaml
     valve.open.or.closed:
       '000':
         path: definitions/enums/valve.open.or.closed/000.yaml
@@ -361,6 +384,9 @@ worklist:
     glitch:
       '000':
         path: definitions/types/glitch/000.yaml
+    gregorian.holiday:
+      '000':
+        path: definitions/types/gregorian.holiday/000.yaml
     gridworks.event.problem:
       '001':
         path: definitions/types/gridworks.event.problem/001.yaml
@@ -376,6 +402,8 @@ worklist:
         path: definitions/types/gw.house.summary/002.yaml
       '003':
         path: definitions/types/gw.house.summary/003.yaml
+      '004':
+        path: definitions/types/gw.house.summary/004.yaml
     gw.price.forecast:
       '000':
         path: definitions/types/gw.price.forecast/000.yaml
@@ -478,6 +506,8 @@ worklist:
         path: definitions/types/layout.lite/013.yaml
       '014':
         path: definitions/types/layout.lite/014.yaml
+      '015':
+        path: definitions/types/layout.lite/015.yaml
     machine.states:
       '000':
         path: definitions/types/machine.states/000.yaml
@@ -505,6 +535,9 @@ worklist:
         path: definitions/types/relay.actor.config/001.yaml
       '002':
         path: definitions/types/relay.actor.config/002.yaml
+    residential.tou.tariff:
+      '000':
+        path: definitions/types/residential.tou.tariff/000.yaml
     sim.pico.tank.module.component.gt:
       '000':
         path: definitions/types/sim.pico.tank.module.component.gt/000.yaml
@@ -543,3 +576,12 @@ worklist:
     synth.channel.gt:
       '000':
         path: definitions/types/synth.channel.gt/000.yaml
+    tou.delivery.price:
+      '000':
+        path: definitions/types/tou.delivery.price/000.yaml
+    tou.period.schedule:
+      '000':
+        path: definitions/types/tou.period.schedule/000.yaml
+    tou.season:
+      '000':
+        path: definitions/types/tou.season/000.yaml

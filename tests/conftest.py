@@ -249,15 +249,14 @@ def seed(engine) -> None:
                 "user_id": user_id, "role": role,
                 "ta_g_node_id": Seed.houses[house_alias] if house_alias else None,
             })
-        # Both houses have a layouts row: beech's is 012, oak's is 013 (sema
-        # has no example for 013, so the instance is this folder's own). Only
-        # beech has a snapshot. The one layout.lite in messages is oak's and
+        # Both houses have a layouts row: beech's is 012, oak's is 014, the
+        # version the fleet sends. Only beech has a snapshot. The one layout.lite in messages is oak's and
         # is 012, so a reader that scans messages for the layout disagrees
         # with one that reads the layouts row.
         layout = sample("layout.lite.012.json")
-        layout_013 = json.loads((ROOT / "tests" / "layout.lite.013.json").read_text())
+        layout_014 = sample("layout.lite.014.json")
         snapshot = sample("snapshot.spaceheat.003.json")
-        layouts = {BEECH: layout, OAK: layout_013}
+        layouts = {BEECH: layout, OAK: layout_014}
         conn.execute(insert(LayoutSql), [
             {"ta_g_node_id": Seed.houses[alias], "terminal_asset_alias": alias + ".ta",
              "from_alias": alias + ".scada", "type_name": payload["TypeName"],

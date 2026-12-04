@@ -2,6 +2,7 @@ enums:
   aquastat.control.state: aquastat.control.state
   change.relay.state: change.relay.state
   day.of.week: day.of.week
+  electric.utility: electric.utility
   five.v.boss.state: five.v.boss.state
   gpm.from.hz.method: gpm.from.hz.method
   gw.channel.kind: channel.kind
@@ -28,6 +29,7 @@ enums:
   gw1.unit: gw1.unit
   gw2.lc.top.state: gw2.lc.top.state
   heat.pump.control: heat.pump.control
+  holiday.observance: holiday.observance
   hp.boss.state: hp.boss.state
   hp.loop.keep.send: hp.loop.keep.send
   hz.calc.method: hz.calc.method
@@ -48,6 +50,7 @@ enums:
   store.flow.relay: store.flow.relay
   ta.validation.state: ta.validation.state
   temp.calc.method: temp.calc.method
+  tou.period: tou.period
   valve.open.or.closed: valve.open.or.closed
   zone.call.source: zone.call.source
 types:
@@ -64,6 +67,7 @@ types:
   flo.tuning.alice: flo.tuning.alice
   flo.tuning.bruce: flo.tuning.bruce
   glitch: glitch
+  gregorian.holiday: gregorian.holiday
   gridworks.event.problem: gridworks.event.problem
   gw.house.operating.status: house.operating.status
   gw.house.summary: house.summary
@@ -92,6 +96,7 @@ types:
   price.component: price.component
   price.quantity.unitless: price.quantity.unitless
   relay.actor.config: relay.actor.config
+  residential.tou.tariff: residential.tou.tariff
   sim.pico.tank.module.component.gt: sim.pico.tank.module.component.gt
   single.machine.state: single.machine.state
   single.reading: single.reading
@@ -100,3 +105,6 @@ types:
   spaceheat.telemetry.quantity.projection: spaceheat.telemetry.quantity.projection
   synced.readings.bundle: synced.readings.bundle
   synth.channel.gt: synth.channel.gt
+  tou.delivery.price: tou.delivery.price
+  tou.period.schedule: tou.period.schedule
+  tou.season: tou.season
