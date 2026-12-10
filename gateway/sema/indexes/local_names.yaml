@@ -1,19 +1,23 @@
 enums:
   day.of.week: day.of.week
+  electric.utility: electric.utility
   fsm.report.type: fsm.report.type
   gw1.actor.class: gw1.actor.class
   gw1.emission.method: gw1.emission.method
   gw1.quantity: gw1.quantity
   gw1.unit: gw1.unit
+  holiday.observance: holiday.observance
   relay.closed.or.open: relay.closed.or.open
   relay.energization.state: relay.energization.state
   spaceheat.telemetry.name: spaceheat.telemetry.name
+  tou.period: tou.period
 types:
   channel.readings: channel.readings
   data.channel.gt: data.channel.gt
   derived.channel.gt: derived.channel.gt
   fsm.atomic.report: fsm.atomic.report
   fsm.full.report: fsm.full.report
+  gregorian.holiday: gregorian.holiday
   gridworks.header: gridworks.header
   gw: gw
   gw.state.machine: gw.state.machine
@@ -24,8 +28,12 @@ types:
   machine.states: machine.states
   report: report
   report.event: report.event
+  residential.tou.tariff: residential.tou.tariff
   single.machine.state: single.machine.state
   single.reading: single.reading
   snapshot.spaceheat: snapshot.spaceheat
   spaceheat.node.gt: spaceheat.node.gt
   spaceheat.telemetry.quantity.projection: spaceheat.telemetry.quantity.projection
+  tou.delivery.price: tou.delivery.price
+  tou.period.schedule: tou.period.schedule
+  tou.season: tou.season

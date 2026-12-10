@@ -4,13 +4,13 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 from gateway.sema.types import LayoutLite, ReportEvent, SnapshotSpaceheat
-from gateway.sema.types.old_versions.layout_lite_013 import LayoutLite013
+from gateway.sema.types.old_versions.layout_lite_014 import LayoutLite014
 from gateway.sema.types.old_versions.report_event_002 import ReportEvent002
 from gateway.sema.types.old_versions.report_event_003 import ReportEvent003
 
 # The version the fleet sends and the one before it, each read as its own
 # class.
-AnyLayoutLite = LayoutLite | LayoutLite013
+AnyLayoutLite = LayoutLite | LayoutLite014
 AnyReportEvent = ReportEvent | ReportEvent002 | ReportEvent003
 
 THERMOSTAT_CHANNEL_PATTERN = re.compile(

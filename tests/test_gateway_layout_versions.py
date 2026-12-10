@@ -46,7 +46,7 @@ async def test_a_live_layout_at_the_fleet_version_sets_the_house_layout():
     await handle_message(SemaCodec(), body, store, on_update)
     oak = store.get("oak")
     assert oak is not None and isinstance(oak.layout, LayoutLite)
-    assert oak.layout.version == "014"
+    assert oak.layout.version == LayoutLite.version_value()
     assert updates == [oak]
 
 
