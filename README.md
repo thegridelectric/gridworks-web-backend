@@ -8,11 +8,16 @@ This repo contains the backend services for the [GridWorks Web Front-End](https:
 
 ```bash
 cd ~/gridworks-web-backend
-uv sync
-cp template.env .env   
+uv sync --frozen
+cp template.env .env
 chmod 600 .env
 nano .env
 ```
+
+`--frozen` installs the lock as it is. Plain `uv sync` first checks the
+lock against `pyproject.toml`, which names the `rerun` group's bruce
+package at `../optimal-flexibility`, and fails wherever that checkout is
+absent, a deployed box included.
 
 ### Fill in credentials
 
@@ -53,8 +58,8 @@ journalctl -u gridworks-gateway -f
 **Updates**
 ```bash
 cd ~/gridworks-web-backend
-git pull
-uv sync
+git pull --ff-only
+uv sync --frozen
 sudo systemctl restart gridworks-api gridworks-gateway
 ```
 
