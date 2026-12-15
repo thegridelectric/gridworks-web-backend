@@ -2,7 +2,8 @@
 LTN sent and the recommendation the FLO service answered with, each served
 as the word, at the version the journal holds."""
 
-from datetime import datetime
+from datetime import datetime, timedelta
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
@@ -22,6 +23,7 @@ from api.sema.types.old_versions.flo_recommendation_002 import FloRecommendation
 
 from ..dependencies import get_current_username, get_db
 from ..shared_queries import verify_data_access
+from .weather_forecast import ForecastWindow
 
 from gw_data.db.models import MessageSql
 
@@ -42,6 +44,13 @@ JOURNALED_RECOMMENDATION = (FloRecommendation, FloRecommendation002, FloRecommen
 JOURNALED_PARAMS = (FloParams, FloParams004, FloParams003, FloParams002, FloParams001)
 
 NO_FLO_RAN = "No FLO was run in this hour"
+
+# The LTN sends a slot's request shortly before the slot starts; rows sent
+# up to this long before the window start can still be for a slot in it.
+REQUEST_LEAD = timedelta(hours=2)
+
+# A window of a week of hourly slots, each possibly re-sent, is well under this.
+MAX_PARAMS_ROWS = 2000
 
 
 def slot_start_s(time: datetime) -> int:
@@ -113,3 +122,42 @@ async def get_params(
         installation_id, slot_start_s(time), JOURNALED_PARAMS,
     )
     return params.to_dict()
+
+
+@router.get("/api/v2/installations/{installation_id}/flo.params/window", response_model=None)
+async def get_params_window(
+    installation_id: LeftRightDot,
+    window: Annotated[ForecastWindow, Query()],
+    db: AsyncSession = Depends(get_db),
+    username: str = Depends(get_current_username),
+) -> list[dict]:
+    """The newest `flo.params` the journal holds for each of this house's
+    market slots that start in the window, oldest slot first, each in the
+    dict form of its own version. Empty when the LTN sent none."""
+    await verify_data_access(db, username, installation_id, effective_date=window.end)
+    start_s = int(window.start.timestamp())
+    end_s = int(window.end.timestamp())
+    db_query = (
+        select(MessageSql.payload)
+        .filter(
+            MessageSql.message_type_name == FloParams.type_name_value(),
+            MessageSql.payload["GNodeAlias"].astext == installation_id,
+            MessageSql.timestamp >= window.start - REQUEST_LEAD,
+            MessageSql.timestamp < window.end,
+        )
+        .order_by(MessageSql.timestamp.desc())
+        .limit(MAX_PARAMS_ROWS)
+    )
+    rows = (await db.execute(db_query)).all()
+    codec = SemaCodec()
+    newest_by_slot: dict[int, object] = {}
+    # Rows come newest first, so the first one seen for a slot is its newest.
+    for row in rows:
+        slot_s = row[0].get("StartUnixS")
+        if not isinstance(slot_s, int) or not start_s <= slot_s < end_s or slot_s in newest_by_slot:
+            continue
+        word = codec.from_dict(row[0], auto_upgrade=False)
+        if not isinstance(word, JOURNALED_PARAMS):
+            raise HTTPException(status_code=500, detail=f"journal row decoded as {type(word).__name__}")
+        newest_by_slot[slot_s] = word
+    return [newest_by_slot[s].to_dict() for s in sorted(newest_by_slot)]
