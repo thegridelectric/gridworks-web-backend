@@ -91,3 +91,42 @@ async def test_a_slot_the_ltn_did_not_request_is_404(client):
     )
     assert r.status_code == 404
     assert r.json()["detail"] == "No FLO was run in this hour"
+
+
+async def test_a_window_serves_each_slots_request(client):
+    r = await client.get(
+        f"/api/v2/installations/{BEECH}/flo.params/window",
+        params={"start": at(FLO_PREVIOUS_SLOT_S, 0), "end": at(FLO_SLOT_S + 3600, 0)},
+        headers=await login(client, "beech-viewer"),
+    )
+    assert r.status_code == 200, r.text
+    assert r.json() == [flo_params(BEECH, FLO_SLOT_S)]
+
+
+async def test_a_window_keeps_each_word_at_its_version(client):
+    r = await client.get(
+        f"/api/v2/installations/{OAK}/flo.params/window",
+        params={"start": at(FLO_SLOT_S, 0), "end": at(FLO_SLOT_S + 3600, 0)},
+        headers=await login(client, "sysadmin"),
+    )
+    assert r.status_code == 200, r.text
+    assert r.json() == [flo_params(OAK, FLO_SLOT_S, "005", EARLIER_FORECAST_UID)]
+
+
+async def test_a_window_before_the_slot_is_empty(client):
+    r = await client.get(
+        f"/api/v2/installations/{BEECH}/flo.params/window",
+        params={"start": at(FLO_PREVIOUS_SLOT_S, 0), "end": at(FLO_SLOT_S, 0)},
+        headers=await login(client, "beech-viewer"),
+    )
+    assert r.status_code == 200, r.text
+    assert r.json() == []
+
+
+async def test_a_viewer_of_another_house_sees_no_window(client):
+    r = await client.get(
+        f"/api/v2/installations/{OAK}/flo.params/window",
+        params={"start": at(FLO_SLOT_S, 0), "end": at(FLO_SLOT_S + 3600, 0)},
+        headers=await login(client, "beech-viewer"),
+    )
+    assert r.status_code == 404
