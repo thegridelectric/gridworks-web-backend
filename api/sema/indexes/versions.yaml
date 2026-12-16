@@ -184,9 +184,11 @@ types:
         summary: "Initial version. ScadaAlias + ValidationState (from the deed) + Standby x StandbyPosture + SeasonalStorageMode + ServiceMode + AcceptsDispatch x DispatchRefusalReason (the derived answer, present iff refusing, axiom 1; Standby refuses as OperatorHold, axiom 2) + TopState + ScadaBlind + LtnDispatching + CreatedMs. The slow facts of the LTN-scada agreement; nothing that cycles inside a healthy hour."
 
   gw.house.summary:
-    latest_version: "004"
+    latest_version: "005"
     versioning_strategy: "literal"
     versions:
+      "005":
+        summary: "Layout accepts layout.lite 016."
       "004":
         summary: "Layout accepts layout.lite 015."
       "003":
@@ -358,9 +360,11 @@ types:
         summary: "Initial Sema version"
 
   layout.lite:
-    latest_version: "015"
+    latest_version: "016"
     versioning_strategy: "literal"
     versions:
+      "016":
+        summary: "- ShNodes: spaceheat.node.gt:303 -> 304"
       "015":
         summary: "- Tariff: now residential.tou.tariff 000 in place of gw.tou.tariff 000, the full delivery tariff with its windows, seasons, prices and holidays, so a reader prices any hour from the projection alone."
       "014":
@@ -519,9 +523,11 @@ types:
         summary: "Historical back-fill from S3 wire evidence (gwproto era). As v002 but without LatestStateList (readings only). Authored as the shape carried from 2024-03-06 on; the earlier nested-Snapshot shape under the same version label predates the S3 archive."
 
   spaceheat.node.gt:
-    latest_version: "303"
+    latest_version: "304"
     versioning_strategy: "literal"
     versions:
+      "304":
+        summary: "- ActorClass: gw1.actor.class:014 -> 015 (adds I2cCtReader)"
       "303":
         summary: "- ActorClass: gw1.actor.class:013 -> 014 (adds FiveVBoss)"
       "302":
@@ -675,6 +681,9 @@ enums:
     enum_type: "versioned"
     note: "This enum is versioned; new versions are additive only."
     versions:
+      "015":
+        added_values:
+          - "I2cCtReader"
       "014":
         added_values:
           - "FiveVBoss"

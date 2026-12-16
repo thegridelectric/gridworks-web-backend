@@ -1,19 +1,19 @@
 from typing import Literal
 from pydantic import model_validator
-from gateway.sema.base import SemaType
-from gateway.sema.property_format import LeftRightDot
-from gateway.sema.property_format import UTCMilliseconds
-from gateway.sema.property_format import UUID4Str
-from gateway.sema.types.data_channel_gt import DataChannelGt
-from gateway.sema.types.derived_channel_gt import DerivedChannelGt
-from gateway.sema.types.gw_state_machine import GwStateMachine
-from gateway.sema.types.gw_tou_tariff import GwTouTariff
-from gateway.sema.types.layout_lite import LayoutLite
-from gateway.sema.types.spaceheat_node_gt import SpaceheatNodeGt
+from api.sema.base import SemaType
+from api.sema.property_format import LeftRightDot
+from api.sema.property_format import UTCMilliseconds
+from api.sema.property_format import UUID4Str
+from api.sema.types.data_channel_gt import DataChannelGt
+from api.sema.types.derived_channel_gt import DerivedChannelGt
+from api.sema.types.layout_lite import LayoutLite
+from api.sema.types.old_versions.spaceheat_node_gt_303 import SpaceheatNodeGt303
+from api.sema.types.residential_tou_tariff import ResidentialTouTariff
+from api.sema.types.state_machine import StateMachine
 
 
-class LayoutLite014(SemaType):
-    """Sema: https://schemas.electricity.works/types/layout.lite/014"""
+class LayoutLite015(SemaType):
+    """Sema: https://schemas.electricity.works/types/layout.lite/015"""
 
     from_g_node_alias: LeftRightDot
     created_ms: UTCMilliseconds
@@ -21,16 +21,16 @@ class LayoutLite014(SemaType):
     hardware_layout_type_name: LeftRightDot
     zone_list: list[str]
     critical_zone_list: list[str]
-    sh_nodes: list[SpaceheatNodeGt]
+    sh_nodes: list[SpaceheatNodeGt303]
     data_channels: list[DataChannelGt]
     derived_channels: list[DerivedChannelGt]
-    state_machines: list[GwStateMachine]
-    tariff: GwTouTariff
+    state_machines: list[StateMachine]
+    tariff: ResidentialTouTariff
     type_name: Literal["layout.lite"] = "layout.lite"
-    version: Literal["014"] = "014"
+    version: Literal["015"] = "015"
 
     @model_validator(mode="after")
-    def check_axiom_1(self) -> "LayoutLite014":
+    def check_axiom_1(self) -> "LayoutLite015":
         """
         Axiom 1: DcNodeConsistency
         Every DataChannels.AboutNodeName and DataChannels.CapturedByNodeName SHALL reference an
@@ -58,7 +58,7 @@ class LayoutLite014(SemaType):
         return self
 
     @model_validator(mode="after")
-    def check_axiom_2(self) -> "LayoutLite014":
+    def check_axiom_2(self) -> "LayoutLite015":
         """
         Axiom 2: NodeHandleHierarchyConsistency
         Every ShNode with a dotted handle SHALL have its immediate boss present as another
@@ -75,7 +75,7 @@ class LayoutLite014(SemaType):
         return self
 
     @model_validator(mode="after")
-    def check_axiom_3(self) -> "LayoutLite014":
+    def check_axiom_3(self) -> "LayoutLite015":
         """
         Axiom 3: CriticalZoneSubset
         CriticalZoneList SHALL be a subset of ZoneList.
@@ -87,7 +87,7 @@ class LayoutLite014(SemaType):
         return self
 
     @model_validator(mode="after")
-    def check_axiom_4(self) -> "LayoutLite014":
+    def check_axiom_4(self) -> "LayoutLite015":
         """
         Axiom 4: DerivedNodeConsistency
         Every DerivedChannels.CreatedByNodeName SHALL reference an existing ShNodes.Name whose
@@ -103,7 +103,7 @@ class LayoutLite014(SemaType):
         return self
 
     @model_validator(mode="after")
-    def check_axiom_5(self) -> "LayoutLite014":
+    def check_axiom_5(self) -> "LayoutLite015":
         """
         Axiom 5: StateMachineNodeConsistency
         Every StateMachines.NodeName SHALL reference an existing ShNodes.Name, and no two
@@ -123,15 +123,12 @@ class LayoutLite014(SemaType):
             seen.add(machine.node_name)
         return self
 
-    def upgrade(self) -> "LayoutLite":
+    def upgrade(self) -> LayoutLite:
         """
-        - Tariff: now residential.tou.tariff 000 in place of gw.tou.tariff 000, the full delivery tariff with its windows, seasons, prices and holidays, so a reader prices any hour from the projection alone.
+        - ShNodes: spaceheat.node.gt:303 -> 304
         """
-        raise SemaType.upgrade_requires_context(
-            "LayoutLite014 cannot be upgraded to "
-            "LayoutLite without the running scada's context: "
-            "a gw.tou.tariff has only on-peak windows, and the seasons, prices, "
-            "holidays, effective date and source of a residential.tou.tariff "
-            "come from the scada's operational params, which a standalone "
-            "projection does not carry."
-        )
+        data = self.model_dump()
+        for node in data["sh_nodes"]:
+            node["version"] = "304"
+        data["version"] = "016"
+        return LayoutLite.model_validate(data)

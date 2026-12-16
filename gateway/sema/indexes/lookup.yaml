@@ -51,11 +51,6 @@ types:
     versioning_strategy: literal
     versions:
       '000': definitions/types/gw.state.machine/000.yaml
-  gw.tou.tariff:
-    latest_version: '000'
-    versioning_strategy: literal
-    versions:
-      '000': definitions/types/gw.tou.tariff/000.yaml
   gw.tou.window:
     latest_version: '000'
     versioning_strategy: literal
@@ -67,11 +62,11 @@ types:
     versions:
       '001': definitions/types/gw1.unit.quantity.projection/001.yaml
   layout.lite:
-    latest_version: '015'
+    latest_version: '016'
     versioning_strategy: literal
     versions:
+      '016': definitions/types/layout.lite/016.yaml
       '015': definitions/types/layout.lite/015.yaml
-      '014': definitions/types/layout.lite/014.yaml
   machine.states:
     latest_version: '000'
     versioning_strategy: literal
@@ -111,9 +106,10 @@ types:
     versions:
       '003': definitions/types/snapshot.spaceheat/003.yaml
   spaceheat.node.gt:
-    latest_version: '303'
+    latest_version: '304'
     versioning_strategy: literal
     versions:
+      '304': definitions/types/spaceheat.node.gt/304.yaml
       '303': definitions/types/spaceheat.node.gt/303.yaml
   spaceheat.telemetry.quantity.projection:
     latest_version: '001'
@@ -152,8 +148,9 @@ enums:
     schema: definitions/enums/fsm.report.type/000.yaml
   gw1.actor.class:
     enum_type: versioned
-    latest_version: '014'
+    latest_version: '015'
     versions:
+      '015': definitions/enums/gw1.actor.class/015.yaml
       '014': definitions/enums/gw1.actor.class/014.yaml
   gw1.emission.method:
     enum_type: versioned

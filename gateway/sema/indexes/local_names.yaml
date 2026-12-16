@@ -21,7 +21,6 @@ types:
   gridworks.header: gridworks.header
   gw: gw
   gw.state.machine: gw.state.machine
-  gw.tou.tariff: gw.tou.tariff
   gw.tou.window: gw.tou.window
   gw1.unit.quantity.projection: gw1.unit.quantity.projection
   layout.lite: layout.lite

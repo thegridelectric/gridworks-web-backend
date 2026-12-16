@@ -6,8 +6,8 @@ from api.sema.property_format import UTCMilliseconds
 from api.sema.property_format import UUID4Str
 from api.sema.types.data_channel_gt import DataChannelGt
 from api.sema.types.derived_channel_gt import DerivedChannelGt
-from api.sema.types.layout_lite import LayoutLite
-from api.sema.types.spaceheat_node_gt import SpaceheatNodeGt
+from api.sema.types.old_versions.layout_lite_015 import LayoutLite015
+from api.sema.types.old_versions.spaceheat_node_gt_303 import SpaceheatNodeGt303
 from api.sema.types.state_machine import StateMachine
 from api.sema.types.tou_tariff import TouTariff
 
@@ -21,7 +21,7 @@ class LayoutLite014(SemaType):
     hardware_layout_type_name: LeftRightDot
     zone_list: list[str]
     critical_zone_list: list[str]
-    sh_nodes: list[SpaceheatNodeGt]
+    sh_nodes: list[SpaceheatNodeGt303]
     data_channels: list[DataChannelGt]
     derived_channels: list[DerivedChannelGt]
     state_machines: list[StateMachine]
@@ -123,13 +123,13 @@ class LayoutLite014(SemaType):
             seen.add(machine.node_name)
         return self
 
-    def upgrade(self) -> "LayoutLite":
+    def upgrade(self) -> "LayoutLite015":
         """
         - Tariff: now residential.tou.tariff 000 in place of gw.tou.tariff 000, the full delivery tariff with its windows, seasons, prices and holidays, so a reader prices any hour from the projection alone.
         """
         raise SemaType.upgrade_requires_context(
             "LayoutLite014 cannot be upgraded to "
-            "LayoutLite without the running scada's context: "
+            "LayoutLite015 without the running scada's context: "
             "a gw.tou.tariff has only on-peak windows, and the seasons, prices, "
             "holidays, effective date and source of a residential.tou.tariff "
             "come from the scada's operational params, which a standalone "

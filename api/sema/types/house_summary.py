@@ -15,10 +15,11 @@ from api.sema.types.old_versions.layout_lite_011 import LayoutLite011
 from api.sema.types.old_versions.layout_lite_012 import LayoutLite012
 from api.sema.types.old_versions.layout_lite_013 import LayoutLite013
 from api.sema.types.old_versions.layout_lite_014 import LayoutLite014
+from api.sema.types.old_versions.layout_lite_015 import LayoutLite015
 
 
 class HouseSummary(SemaType):
-    """Sema: https://schemas.electricity.works/types/gw.house.summary/004"""
+    """Sema: https://schemas.electricity.works/types/gw.house.summary/005"""
 
     role: DashboardRole
     ta_g_node_id: UUID4Str
@@ -29,6 +30,7 @@ class HouseSummary(SemaType):
         | LayoutLite012
         | LayoutLite013
         | LayoutLite014
+        | LayoutLite015
         | LayoutLite
         | None
     ) = None
@@ -40,7 +42,7 @@ class HouseSummary(SemaType):
     scada_commit_standing: CommitStanding | None = None
     send_time_ms: UTCMilliseconds
     type_name: Literal["gw.house.summary"] = "gw.house.summary"
-    version: Literal["004"] = "004"
+    version: Literal["005"] = "005"
 
     @model_validator(mode="after")
     def check_axiom_1(self) -> "HouseSummary":
