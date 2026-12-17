@@ -8,7 +8,6 @@ from gateway.sema.types.gridworks_header import GridworksHeader
 from gateway.sema.types.gw import Gw
 from gateway.sema.types.gw1_unit_quantity_projection import Gw1UnitQuantityProjection
 from gateway.sema.types.gw_state_machine import GwStateMachine
-from gateway.sema.types.gw_tou_tariff import GwTouTariff
 from gateway.sema.types.gw_tou_window import GwTouWindow
 from gateway.sema.types.layout_lite import LayoutLite
 from gateway.sema.types.machine_states import MachineStates
@@ -37,7 +36,6 @@ __all__ = [
     "Gw",
     "Gw1UnitQuantityProjection",
     "GwStateMachine",
-    "GwTouTariff",
     "GwTouWindow",
     "LayoutLite",
     "MachineStates",

@@ -7,7 +7,7 @@ from api.sema.property_format import UUID4Str
 from api.sema.types.data_channel_gt import DataChannelGt
 from api.sema.types.derived_channel_gt import DerivedChannelGt
 from api.sema.types.old_versions.layout_lite_014 import LayoutLite014
-from api.sema.types.spaceheat_node_gt import SpaceheatNodeGt
+from api.sema.types.old_versions.spaceheat_node_gt_303 import SpaceheatNodeGt303
 from api.sema.types.state_machine import StateMachine
 
 
@@ -20,7 +20,7 @@ class LayoutLite013(SemaType):
     hardware_layout_type_name: LeftRightDot
     zone_list: list[str]
     critical_zone_list: list[str]
-    sh_nodes: list[SpaceheatNodeGt]
+    sh_nodes: list[SpaceheatNodeGt303]
     data_channels: list[DataChannelGt]
     derived_channels: list[DerivedChannelGt]
     state_machines: list[StateMachine]

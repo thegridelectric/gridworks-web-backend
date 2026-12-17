@@ -1,6 +1,6 @@
 metadata:
   registry_version: "1.0"
-  last_updated: "2026-12-03T19:40:00Z"
+  last_updated: "2026-12-16T15:10:00Z"
   maintainer: "gridworks-energy"
 
 formats:
@@ -146,12 +146,18 @@ enums:
     status: "published"
 
   gw1.actor.class:
-    latest_version: "014"
+    latest_version: "015"
     owner: gridworks-energy
     enum_type: "versioned"
     description: "Classification of actors in the GridWorks SCADA system."
 
     versions:
+      "015":
+        schema_url: "https://schemas.electricity.works/enums/gw1.actor.class/015"
+        created: "2026-12-14T14:00:00Z"
+        status: "published"
+        added_values:
+          - "I2cCtReader"
       "014":
         schema_url: "https://schemas.electricity.works/enums/gw1.actor.class/014"
         created: "2026-09-08T21:20:00Z"
@@ -439,24 +445,6 @@ types:
             - "sema.version"
             - "spaceheat.name"
 
-  gw.tou.tariff:
-    latest_version: "000"
-    owner: gridworks-energy
-    versioning_strategy: "literal"
-    description: "A time-of-use tariff as the heating system sees it: Alias, DisplayName, TimezoneStr (iana.timezone.str) and the recurring on-peak windows; every other hour is off-peak."
-
-    versions:
-      "000":
-        schema_url: "https://schemas.electricity.works/types/gw.tou.tariff/000"
-        created: "2026-09-17T20:10:00Z"
-        status: "published"
-        summary: "Initial version: Alias (left.right.dot), DisplayName, TimezoneStr (iana.timezone.str, the new format word replacing a bare string), OnPeakWindows (gw.tou.window list). Axiom 1: per-day window non-overlap (moved here from the two operational-params words)."
-        direct_dependencies:
-          structural:
-            - "gw.tou.window:000"
-            - "iana.timezone.str"
-            - "left.right.dot"
-
   gw.tou.window:
     latest_version: "000"
     owner: gridworks-energy
@@ -492,12 +480,27 @@ types:
             - "gw1.unit:003"
 
   layout.lite:
-    latest_version: "015"
+    latest_version: "016"
     owner: gridworks-energy
     versioning_strategy: "literal"
     description: "Runtime projection of the active SCADA context used to interpret reports, snapshots, and control-adjacent messages."
 
     versions:
+      "016":
+        schema_url: "https://schemas.electricity.works/types/layout.lite/016"
+        created: "2026-12-14T14:00:00Z"
+        status: "published"
+        summary: "- ShNodes: spaceheat.node.gt:303 -> 304"
+        direct_dependencies:
+          structural:
+            - "data.channel.gt:004"
+            - "derived.channel.gt:003"
+            - "gw.state.machine:000"
+            - "left.right.dot"
+            - "residential.tou.tariff:000"
+            - "spaceheat.node.gt:304"
+            - "utc.milliseconds"
+            - "uuid4.str"
       "015":
         schema_url: "https://schemas.electricity.works/types/layout.lite/015"
         created: "2026-12-01T13:45:00Z"
@@ -510,21 +513,6 @@ types:
             - "gw.state.machine:000"
             - "left.right.dot"
             - "residential.tou.tariff:000"
-            - "spaceheat.node.gt:303"
-            - "utc.milliseconds"
-            - "uuid4.str"
-      "014":
-        schema_url: "https://schemas.electricity.works/types/layout.lite/014"
-        created: "2026-11-13T17:25:00Z"
-        status: "published"
-        summary: "- Tariff: add (gw.tou.tariff 000), the time-of-use tariff the home is billed on, as the running scada's operational params state it; a reader lays its on-peak windows over any time range without a hand-kept copy."
-        direct_dependencies:
-          structural:
-            - "data.channel.gt:004"
-            - "derived.channel.gt:003"
-            - "gw.state.machine:000"
-            - "gw.tou.tariff:000"
-            - "left.right.dot"
             - "spaceheat.node.gt:303"
             - "utc.milliseconds"
             - "uuid4.str"
@@ -715,12 +703,24 @@ types:
             - "uuid4.str"
 
   spaceheat.node.gt:
-    latest_version: "303"
+    latest_version: "304"
     owner: gridworks-energy
     versioning_strategy: "literal"
     description: "A Spaceheat node representing a named element in the SCADA system."
 
     versions:
+      "304":
+        schema_url: "https://schemas.electricity.works/types/spaceheat.node.gt/304"
+        created: "2026-12-14T14:00:00Z"
+        status: "published"
+        summary: "- ActorClass: gw1.actor.class:014 -> 015 (adds I2cCtReader)"
+        direct_dependencies:
+          structural:
+            - "gw1.actor.class:015"
+            - "handle.name"
+            - "positive.int"
+            - "spaceheat.name"
+            - "uuid4.str"
       "303":
         schema_url: "https://schemas.electricity.works/types/spaceheat.node.gt/303"
         created: "2026-09-08T21:20:00Z"

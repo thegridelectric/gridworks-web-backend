@@ -72,13 +72,6 @@ types:
       "000":
         summary: "Initial version."
 
-  gw.tou.tariff:
-    latest_version: "000"
-    versioning_strategy: "literal"
-    versions:
-      "000":
-        summary: "Initial version: Alias (left.right.dot), DisplayName, TimezoneStr (iana.timezone.str, the new format word replacing a bare string), OnPeakWindows (gw.tou.window list). Axiom 1: per-day window non-overlap (moved here from the two operational-params words)."
-
   gw.tou.window:
     latest_version: "000"
     versioning_strategy: "literal"
@@ -97,13 +90,13 @@ types:
           - projection.table: add DollarsX1000 -> Currency, MilesPerHourX1000 -> WindSpeed, KilowattHoursX1000 -> Energy, WattsPerSquareMeter -> Irradiance
 
   layout.lite:
-    latest_version: "015"
+    latest_version: "016"
     versioning_strategy: "literal"
     versions:
+      "016":
+        summary: "- ShNodes: spaceheat.node.gt:303 -> 304"
       "015":
         summary: "- Tariff: now residential.tou.tariff 000 in place of gw.tou.tariff 000, the full delivery tariff with its windows, seasons, prices and holidays, so a reader prices any hour from the projection alone."
-      "014":
-        summary: "- Tariff: add (gw.tou.tariff 000), the time-of-use tariff the home is billed on, as the running scada's operational params state it; a reader lays its on-peak windows over any time range without a hand-kept copy."
 
   machine.states:
     latest_version: "000"
@@ -166,9 +159,11 @@ types:
         summary: "LatestStateList element: machine.states -> single.machine.state (one state per entry, adds Cause; drops the parallel StateList/UnixMsList arrays). Type moved from gwproto to scada."
 
   spaceheat.node.gt:
-    latest_version: "303"
+    latest_version: "304"
     versioning_strategy: "literal"
     versions:
+      "304":
+        summary: "- ActorClass: gw1.actor.class:014 -> 015 (adds I2cCtReader)"
       "303":
         summary: "- ActorClass: gw1.actor.class:013 -> 014 (adds FiveVBoss)"
 
@@ -227,6 +222,9 @@ enums:
     enum_type: "versioned"
     note: "This enum is versioned; new versions are additive only."
     versions:
+      "015":
+        added_values:
+          - "I2cCtReader"
       "014":
         added_values:
           - "FiveVBoss"
