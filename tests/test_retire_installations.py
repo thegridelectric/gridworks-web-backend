@@ -150,7 +150,8 @@ async def test_session_sys_admin_is_an_admin_role_on_every_house(client):
 
 
 @pytest.mark.parametrize("username,house,age_days,allowed", [
-    ("beech-owner", BEECH, 0, True),
+    ("beech-admin", BEECH, 0, True),
+    ("beech-admin", OAK, 11, False),
     ("beech-viewer", BEECH, 0, False),
     ("beech-viewer", BEECH, 11, True),
     ("beech-owner", OAK, 11, False),
@@ -167,6 +168,29 @@ async def test_verify_data_access(db_session, username, house, age_days, allowed
             assert e.value.status_code == 404
 
 
+@pytest.mark.parametrize("house,start_ago,allowed", [
+    (BEECH, timedelta(hours=5), True),
+    (BEECH, timedelta(hours=5, minutes=10), False),
+    (BEECH, timedelta(days=11), False),
+    (BEECH, None, False),
+    (OAK, timedelta(hours=1), False),
+])
+async def test_an_owner_sees_only_the_last_hours(db_session, house, start_ago, allowed):
+    """None is a route that is not behind the visualizer. The window's end
+    never opens it: an owner does not get a viewer's data from before ten
+    days ago."""
+    now = datetime.now(tz=UTC)
+    owner_start = None if start_ago is None else now - start_ago
+    async with db_session() as db:
+        for end in (now, now - timedelta(days=11)):
+            if allowed:
+                await verify_data_access(db, "beech-owner", house, end, owner_start)
+            else:
+                with pytest.raises(HTTPException) as e:
+                    await verify_data_access(db, "beech-owner", house, end, owner_start)
+                assert e.value.status_code == 404
+
+
 async def test_hourly_electricity_joins_roles_through_the_ta(client):
     end = datetime.now(tz=UTC)
     start = end - timedelta(days=5)
@@ -177,9 +201,17 @@ async def test_hourly_electricity_joins_roles_through_the_ta(client):
     assert r.status_code == 200, r.text
     assert [row[1:] for row in r.json()] == [[4.0, 50.0]]
 
-    r = await client.get(both, params=params, headers=await login(client, "beech-owner"))
+    r = await client.get(both, params=params, headers=await login(client, "beech-admin"))
     assert [row[1:] for row in r.json()] == [[1.5, 40.0]]
 
     # A viewer sees nothing newer than ten days.
     r = await client.get(both, params=params, headers=await login(client, "beech-viewer"))
     assert r.json() == []
+    old = {"start": (end - timedelta(days=30)).isoformat(), "end": (end - timedelta(days=11)).isoformat()}
+    r = await client.get(both, params=old, headers=await login(client, "beech-viewer"))
+    assert [row[1:] for row in r.json()] == [[3.0, 30.0]]
+
+    # An owner has no hourly data, not even what a viewer can see.
+    for window in (params, old):
+        r = await client.get(both, params=window, headers=await login(client, "beech-owner"))
+        assert r.json() == []

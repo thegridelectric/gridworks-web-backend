@@ -81,9 +81,8 @@ async def rerun(
     params = request.params
     if params.g_node_alias != installation_id:
         raise HTTPException(status_code=400, detail=NOT_THIS_HOUSE)
-    await verify_data_access(
-        db, username, installation_id, effective_date=datetime.fromtimestamp(params.start_unix_s, tz=UTC)
-    )
+    slot_start = datetime.fromtimestamp(params.start_unix_s, tz=UTC)
+    await verify_data_access(db, username, installation_id, effective_date=slot_start, owner_start=slot_start)
     try:
         answer = await asyncio.to_thread(solve, request.to_dict())
     except (ValueError, ValidationError, RuntimeError) as e:
