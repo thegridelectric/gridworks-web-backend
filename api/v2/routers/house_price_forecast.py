@@ -104,7 +104,7 @@ async def get_price_forecast(
     Which of the two chose the forecast is not stated in the response: a
     sema enum for it is pending, derived here and sent as data.
     """
-    await verify_data_access(db, username, installation_id, effective_date=time)
+    await verify_data_access(db, username, installation_id, effective_date=time, owner_start=time)
     named = await forecast_the_request_named(db, installation_id, slot_start_s(time))
     forecast = None if named is None else await forecast_by_id(db, named)
     if forecast is None:

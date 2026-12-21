@@ -94,7 +94,7 @@ async def get_recommendation(
     the market slot `time` falls in, in the word's dict form: the bid
     pairs and, per pair, the optimal path and, from 001 on, the store state
     and the optimizer's penalties. A 404 when no FLO ran for that slot."""
-    await verify_data_access(db, username, installation_id, effective_date=time)
+    await verify_data_access(db, username, installation_id, effective_date=time, owner_start=time)
     recommendation = await newest_slot_word(
         db, FloRecommendation.type_name_value(),
         MessageSql.payload["BidderAlias"], MessageSql.payload["OptimalPathList"][0]["StartUnixS"],
@@ -115,7 +115,7 @@ async def get_params(
     the price, weather and load forecasts, the store and heat pump facts
     and the optimizer's tuning. A 404 when the LTN sent no request for
     that slot."""
-    await verify_data_access(db, username, installation_id, effective_date=time)
+    await verify_data_access(db, username, installation_id, effective_date=time, owner_start=time)
     params = await newest_slot_word(
         db, FloParams.type_name_value(),
         MessageSql.payload["GNodeAlias"], MessageSql.payload["StartUnixS"],
@@ -134,7 +134,7 @@ async def get_params_window(
     """The newest `flo.params` the journal holds for each of this house's
     market slots that start in the window, oldest slot first, each in the
     dict form of its own version. Empty when the LTN sent none."""
-    await verify_data_access(db, username, installation_id, effective_date=window.end)
+    await verify_data_access(db, username, installation_id, effective_date=window.end, owner_start=window.start)
     start_s = int(window.start.timestamp())
     end_s = int(window.end.timestamp())
     db_query = (

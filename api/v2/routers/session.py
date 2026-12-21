@@ -46,7 +46,11 @@ async def create_session(
         )
 
     # Update last_login without resetting updated_at
-    update_last_login = update(UserSql).values(last_login=datetime.now(timezone.utc), updated_at=user.updated_at)
+    update_last_login = (
+        update(UserSql)
+        .where(UserSql.id == user.id)
+        .values(last_login=datetime.now(timezone.utc), updated_at=user.updated_at)
+    )
     await db.execute(update_last_login)
     await db.commit()
 

@@ -1,5 +1,5 @@
 """An ephemeral TimescaleDB (testcontainers) shaped by the gw_data models,
-seeded with two houses and three logins, a layouts row per house, and an
+seeded with two houses and four logins, a layouts row per house, and an
 app with the v2 routers whose database is that container.
 
 The schema comes from `Base.metadata.create_all`, not the alembic chain;
@@ -93,6 +93,7 @@ class Seed:
     # username -> (role, house alias or None for every house)
     logins = {
         "sysadmin": ("admin", None),
+        "beech-admin": ("admin", BEECH),
         "beech-owner": ("owner", BEECH),
         "beech-viewer": ("viewer", BEECH),
     }
@@ -347,8 +348,8 @@ def seed(engine) -> None:
         bucket = (now - timedelta(days=2)).replace(minute=0, second=0, microsecond=0)
         conn.execute(text(
             "INSERT INTO gridworks.cached_hourly_data VALUES "
-            "(:beech, :t, 1.5, 40.0), (:oak, :t, 2.5, 50.0)"
-        ), {"beech": BEECH + ".ta", "oak": OAK + ".ta", "t": bucket})
+            "(:beech, :t, 1.5, 40.0), (:oak, :t, 2.5, 50.0), (:beech, :old, 3.0, 30.0)"
+        ), {"beech": BEECH + ".ta", "oak": OAK + ".ta", "t": bucket, "old": bucket - timedelta(days=18)})
 
 
 @pytest.fixture(scope="session")

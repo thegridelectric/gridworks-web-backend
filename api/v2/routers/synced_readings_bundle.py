@@ -411,7 +411,10 @@ async def get_readings(
     username: str = Depends(get_current_username)
 ):
     
-    await verify_data_access(db, username, installation_id, effective_date=query.end)
+    # An owner may plot recent readings but not download them.
+    await verify_data_access(
+        db, username, installation_id, effective_date=query.end, owner_start=None if query.dl else query.start
+    )
 
     time_range_seconds = (query.end - query.start).total_seconds()
     time_step_seconds = query.time_step if query.time_step else next(i for i in DEFAULT_TIME_STEPS if i >= time_range_seconds / settings.max_reading_points)

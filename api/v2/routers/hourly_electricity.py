@@ -72,7 +72,7 @@ async def get_hourly_electricity(
         WHERE time_bucket >= :t_start
         AND time_bucket <= :t_end
         AND username = :username
-        AND (role = 'owner' OR role = 'admin' OR :is_old_data)
+        AND (role = 'admin' OR (role <> 'owner' AND :is_old_data))
         AND g_nodes.alias IN :aliases
         GROUP BY time_bucket
         ORDER BY time_bucket
